@@ -5,4 +5,4 @@ publicHoistPattern:
     - '@inertiajs/core'
 
 overrides:
-    vite@*: npm:@voidzero-dev/vite-plus-core@1.5.1
+    vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
