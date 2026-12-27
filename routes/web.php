@@ -22,8 +22,12 @@ Route::post('contact', ContactController::class)
     ->middleware('throttle:5,1')
     ->name('contact.store');
 
-Route::any('hooks/{token}', [WebhookEndpointController::class, 'ingest'])
-    ->name('webhooks.ingest');
+// Keep the webhook methods explicit so Wayfinder only generates supported verbs.
+Route::match(
+    ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    'hooks/{token}',
+    [WebhookEndpointController::class, 'ingest'],
+)->name('webhooks.ingest');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
