@@ -6,7 +6,7 @@ This is a **learning / portfolio** project, not a production SaaS. Use it to exp
 
 ## Stack
 
-- PHP 8.3+, Laravel 13
+- Laravel 13 with PHP 8.4.1–8.4.x or PHP 8.5.x, as required by `composer.lock`
 - Inertia 3 + Vue 3 + Tailwind 4
 - PostgreSQL or SQLite
 - Queue worker + scheduler (required for automatic checks)
