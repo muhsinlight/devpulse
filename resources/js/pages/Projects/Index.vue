@@ -92,18 +92,12 @@ defineProps<{
                         <div
                             class="text-base-content/50 mt-3 flex gap-3 text-[11px] font-medium tracking-wide uppercase"
                         >
-                            <span
-                                >{{
-                                    project.monitors_count ?? 0
-                                }}
-                                monitors</span
-                            >
-                            <span
-                                >{{
-                                    project.webhooks_count ?? 0
-                                }}
-                                webhooks</span
-                            >
+                            <span>
+                                {{ project.monitors_count ?? 0 }} monitors
+                            </span>
+                            <span>
+                                {{ project.webhooks_count ?? 0 }} webhooks
+                            </span>
                         </div>
                     </div>
                 </div>
