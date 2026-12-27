@@ -158,6 +158,29 @@ test('guests can ingest a json payload without csrf', function () {
     Event::assertDispatched(WebhookRequestReceived::class);
 });
 
+test('webhook ingestion records the incoming HTTP method', function (string $method) {
+    Event::fake([WebhookRequestReceived::class]);
+
+    $webhook = WebhookEndpoint::factory()->create();
+
+    $this->call($method, route('webhooks.ingest', $webhook->token))
+        ->assertOk();
+
+    $this->assertDatabaseHas('webhook_requests', [
+        'webhook_endpoint_id' => $webhook->id,
+        'method' => $method,
+    ]);
+})->with(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']);
+
+test('webhook ingestion returns 405 for QUERY without storing a request', function () {
+    $webhook = WebhookEndpoint::factory()->create();
+
+    $this->call('QUERY', route('webhooks.ingest', $webhook->token))
+        ->assertMethodNotAllowed();
+
+    $this->assertDatabaseEmpty('webhook_requests');
+});
+
 test('ingest stores geoip city and country for a public ip', function () {
     Event::fake([WebhookRequestReceived::class]);
 
